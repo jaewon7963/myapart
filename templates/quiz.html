@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>퀴즈 인증</title>
+</head>
+<body>
+  <h2>퀴즈 인증</h2>
+  {% if error %}
+  <p style="color:red">{{ error }}</p>
+  {% endif %}
+  
+  {% if question %}
+  <form method="POST">
+    <p>{{ question }}</p>
+    
+    {% if qtype == "number" %}
+      <label>{{ hint }}</label>
+      <input type="number" name="answer" required>
+    {% elif qtype == "text" %}
+      <input type="text" name="answer">
+    {% elif qtype == "multiple" %}
+      {% for option in options %}
+        <input type="checkbox" name="answer" value="{{ option }}"> {{ option }}<br>
+      {% endfor %}
+    {% endif %}
+    
+    <button type="submit">제출</button>
+  </form>
+  {% else %}
+  <p>퀴즈를 다시 시작합니다.</p>
+  <a href="{{ url_for('index') }}">처음으로</a>
+  {% endif %}
+</body>
+</html>
